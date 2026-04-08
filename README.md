@@ -96,7 +96,7 @@ predictive-maintenance/
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/yourusername/predictive-maintenance.git
+git clone https://github.com/wittyswayam/predictive-maintenance.git
 cd predictive-maintenance
 
 python -m venv venv

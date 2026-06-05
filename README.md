@@ -551,12 +551,6 @@ test(predict): add unit tests for CRITICAL risk threshold
 5. **A maintainer will review** within 48–72 hours. Address feedback promptly with new commits (do not force-push to a PR branch under review).
 6. PRs are merged via **squash and merge** to keep the main branch history linear.
 
-### Code Standards
-
-- All public functions **must have a docstring** with parameters and return types documented.
-- New model types or preprocessing steps must include a corresponding test file.
-- Do not commit model artifact files (`*.pkl`, `*.json` in `models/`) or generated data to the repository — these are in `.gitignore`.
-
 ---
 
 ## 9. Roadmap
@@ -564,29 +558,17 @@ test(predict): add unit tests for CRITICAL risk threshold
 ### ✅ Completed (v1.0)
 - [x] Synthetic sensor data generator with realistic failure distributions
 - [x] Full preprocessing pipeline with feature engineering
-- [x] Dual-model training (Random Forest + XGBoost) with auto-selection
-- [x] Stratified cross-validation and comprehensive evaluation suite
-- [x] FastAPI REST API with single and batch prediction endpoints
 - [x] 4-tier risk stratification engine
 
 ### 🔄 In Progress
 - [ ] **Docker & Docker Compose support** — containerize the API and add a `docker-compose.yml` for one-command deployment
 - [ ] **Jupyter Notebook polish** — clean up `predictive_maintenance.ipynb` with narrative explanations for each pipeline stage
 
-### 🗺️ Planned (v1.1 – v2.0)
+### 🗺️ Planned ()
 
-**Short-term (v1.1)**
 - [ ] **Per-motor state store (Redis)** — maintain a rolling window of recent readings per `motor_id` to compute true rolling-mean and lag features at inference time, eliminating the current stateless approximation
-- [ ] **Hyperparameter tuning** — integrate `Optuna` for Bayesian hyperparameter search on both classifiers
 - [ ] **Model calibration** — apply `CalibratedClassifierCV` (Platt scaling / isotonic regression) to improve probability reliability
 - [ ] **Alerting webhook** — send a POST notification to a configurable URL whenever a motor transitions to HIGH or CRITICAL risk
-
-**Medium-term (v1.2)**
-- [ ] **Prometheus metrics endpoint** — expose `/metrics` with prediction latency histograms, error rates, and per-risk-tier counters for Grafana dashboards
-- [ ] **SHAP explainability** — add a `/predict/explain` endpoint returning per-feature SHAP values, enabling maintenance engineers to understand *why* a failure was flagged
-- [ ] **MLflow experiment tracking** — log all training runs, parameters, and metrics to an MLflow server for full experiment reproducibility
-
-**Long-term (v2.0)**
 - [ ] **Real-time streaming** — MQTT/Kafka consumer to ingest live sensor telemetry and trigger predictions as data arrives
 - [ ] **Anomaly detection layer** — complement the binary failure classifier with an unsupervised Isolation Forest or Autoencoder to flag novel failure modes not seen during training
 - [ ] **Multi-sensor fusion** — extend the feature set to support vibration spectrum (FFT bands), thermal imaging signals, and acoustic emission sensors
@@ -609,10 +591,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## 👤 Author
 
-**Samrat Yaduvanshi**
+**Samrat Swayam**
 
 - GitHub: [@wittyswayam](https://github.com/wittyswayam)
 
 ---
-
-<p align="center">Built with ❤️ for industrial reliability engineering</p>
